@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --background: #eef4ff;
+  --surface: #fff;
+  --ink: #10203d;
+  --muted: #42516d;
+  --accent: #1259bf;
+  --border: #cad8ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111b2c;
+    --surface: #19263c;
+    --ink: #f0f5ff;
+    --muted: #c8d4ec;
+    --accent: #a0c8ff;
+    --border: #36485f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font: 1rem/1.65 system-ui, -apple-system, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .16em; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2 { line-height: 1.2; }
+h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.6rem); margin: 0; }
+h2 { font-size: 1.25rem; }
+p { margin: .75rem 0; }
+.wrap { width: min(100% - 2rem, 63rem); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--border); background: var(--surface); }
+.bar, .foot { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; justify-content: space-between; align-items: center; }
+.bar { padding-block: .5rem; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; }
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; }
+.skip { position: absolute; inset: 0 auto auto 0; padding: .5rem 1rem; background: var(--surface); transform: translateY(-125%); }
+.skip:focus { transform: none; }
+.hero { padding: clamp(2rem, 9vw, 5rem) 0 2rem; }
+.icon { width: 6rem; height: 6rem; border-radius: 1.4rem; margin-bottom: 1.2rem; }
+.lead { color: var(--muted); max-width: 36rem; font-size: 1.2rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.tiles > div { padding: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+.tiles h2 { margin-top: 0; }
+.legal { max-width: 47rem; margin-block: 2.75rem; overflow-wrap: anywhere; }
+.legal h2 { margin: 2rem 0 .7rem; }
+.date, .foot { color: var(--muted); }
+.foot { margin-top: 2rem; padding-block: 1.3rem; border-top: 1px solid var(--border); }
